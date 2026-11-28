@@ -95,3 +95,31 @@ counts above (3 + 2 + 2 = 7) are impact counts, not 7 separate issues.
   by hand against radon and SonarQube.
 - Conclusion: complete_transfer is the most complex function in views.py, which supports
   choosing it as the critical function for MCC and MC/DC.
+## CI quality gate (GitHub Actions, on every pull request to main)
+Jobs: tests-and-coverage, mutation, sonarqube. No continue-on-error and no || true.
+Thresholds and why:
+- Coverage of the four transfer functions: 100% (measured 100%; required by the brief).
+- mutmut score on transfer_to_shop: at least 95% (measured 100%, 70/70).
+- Custom operators: at least 90% (measured 100%, 10/10).
+- SonarQube coverage minimum 30% (measured 36.5% before the extra tests; about 6 points margin).
+- SonarQube duplication maximum 5% (measured 2.1%).
+Evidence:
+- PR #1: first run, mutation job failed on a syntax error in custom_mutants.py (fixed).
+- PR #3: fix for issue #2, 2 checks passed.
+- PR #4: defect reintroduced on purpose, both checks failed, closed unmerged.
+- PR #5: SonarQube job added, 3 checks passed, quality gate PASSED.
+Limits: the failing-test commit of PR #3 had no CI run of its own; the red run is PR #4.
+Mutmut runs with --max-children 1 because the test settings use one shared SQLite test file.
+
+## Traceability matrix (unit level)
+| ID | Requirement | Rule | Tests |
+|---|---|---|---|
+| FR1 | A shop user can request a quantity of an item, creating a pending record | R1 | test_R1_boundary_request_quantity, test_R1_request_does_not_change_stock |
+| FR2 | Quantity must be a whole number from 1 up to warehouse stock | R1 | test_R1_boundary_request_quantity, test_R1_negative_and_non_integer_rejected, test_R1_unknown_sku_404, test_direct_zero_quantity_rejected, test_request_over_stock_exact_message |
+| FR3 | A pending request can be changed until it is sent | R3 | test_R3_draft_can_be_amended |
+| FR4 | Sending marks it ordered and an ordered request cannot be changed | R3 | test_R3_submit_marks_ordered, test_R3_ordered_cannot_be_amended, test_amend_after_order_exact_message, test_R3_submit_twice_second_rejected, test_R3_submit_with_nothing_pending_rejected |
+| FR5 | In maintenance mode shop users cannot request, send or cancel; managers can still dispatch | R2 | test_R2_locked_blocks_shop_user_transfer, test_R2_locked_blocks_submit, test_R2_locked_shop_user_cannot_cancel, test_R2_locked_manager_can_still_dispatch, test_R2_set_lock_only_managers, test_locked_shop_user_cancel_gets_exact_maintenance_message |
+| FR6 | Dispatch moves stock to the shop and clears the pending record | R3 | test_R3_dispatch_moves_stock_and_clears_pending, test_R3_dispatch_accumulates_existing_shop_stock, test_dispatch_reduces_only_the_dispatched_item, test_dispatch_keeps_users_other_pending_item |
+| FR7 | Dispatch is refused for insufficient stock, repeat dispatch or invalid quantity, with no change | R1, R3 | test_R3_dispatch_over_stock_rejected_nothing_changes, test_R3_dispatch_twice_second_rejected_no_duplicate, test_R3_dispatch_invalid_quantities, test_dispatch_race_guard_rejects_when_stock_vanished |
+| FR8 | Cancel removes only the chosen pending record and leaves stock unchanged | R3 | test_R3_manager_cancel_removes_pending_stock_unchanged, test_R3_cancel_with_nothing_pending_rejected, test_cancel_one_item_leaves_users_other_pending_item, test_json_boolean_cancel_is_treated_as_cancel (issue #2) |
+| FR9 | Only managers dispatch; shop users cancel only their own transfers | R4 | test_permission_mcc (rows 1-8), test_R4_shop_user_cannot_dispatch, test_R4_shop_user_can_cancel_own, test_R4_shop_user_cannot_cancel_others, test_R4_manager_cannot_request_transfer, test_R4_ungrouped_user_denied, test_R4_anonymous_denied |
