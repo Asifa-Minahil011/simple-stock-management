@@ -52,6 +52,10 @@ def test_ut1_shop_user_rejected_then_corrected_value_with_keyboard(
     # ... nothing was created
     expect(pending_row(page, "SKU-1")).to_have_count(0)
     assert TransferItem.objects.count() == 0
+    # The app reloads the table after an error. Wait until the rejected value is cleared
+    # from the field, otherwise the keyboard steps below race with that reload.
+    expect(page.locator('#itemTable1 input.xferQntField[data-sku="SKU-1"]')).to_have_value("")
+    page.wait_for_load_state("networkidle")
     # (UX-01, recorded in the usability report: the message does not say how
     #  many units ARE available, so the user must guess the corrected value.)
 
