@@ -1,0 +1,9 @@
+date:        2026-11-29T15:30:40+05:00
+git commit:  f22cf6beccf46cc110cac33a2b59a595ec23f037
+os:          Linux 7.0.0-42-generic x86_64
+cpu:         13th Gen Intel(R) Core(TM) i5-1335U x12
+memory:      15Gi
+python:      Python 3.12.3  django: 6.1.3
+gunicorn:    gunicorn (version 27.0.1)  (2 workers x 4 threads, sync+threads)
+k6:          k6 v1.4.0 (commit/a9f9e3b28a, go1.25.4, linux/amd64)
+db:          SQLite file /tmp/m3.sqlite3 (settings: tests/team/member3/settings_m3.py)

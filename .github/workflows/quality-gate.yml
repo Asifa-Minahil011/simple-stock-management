@@ -15,7 +15,9 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install django djangorestframework python-dotenv dotenv gunicorn "django-axes[ipware]" "django-anymail[sparkpost]" openpyxl pytz pandas natsort pytest pytest-django coverage
+          pip install django djangorestframework python-dotenv dotenv gunicorn "django-axes[ipware]" "django-anymail[sparkpost]" openpyxl pytz pandas natsort pytest pytest-django coverage pytest-playwright
+      - name: Install Chromium for Playwright
+        run: python -m playwright install --with-deps chromium
       - name: Team tests with coverage
         run: |
           coverage run --branch -m pytest tests/team -q
@@ -59,7 +61,9 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install django djangorestframework python-dotenv dotenv gunicorn "django-axes[ipware]" "django-anymail[sparkpost]" openpyxl pytz pandas natsort pytest pytest-django coverage
+          pip install django djangorestframework python-dotenv dotenv gunicorn "django-axes[ipware]" "django-anymail[sparkpost]" openpyxl pytz pandas natsort pytest pytest-django coverage pytest-playwright
+      - name: Install Chromium for Playwright
+        run: python -m playwright install --with-deps chromium
       - name: Team tests with coverage report
         run: |
           coverage run -m pytest tests/team -q
