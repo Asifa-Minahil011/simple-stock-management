@@ -15,5 +15,4 @@ Dates: see the git history, for example: git log --format="%ad %s" --date=short 
 
 | 2026-11-29_demo2_merge_blocked.png | Pull request #__ (demo/blocked-2): defect reintroduced, 3 required checks failed, merge button disabled |
 | (failing step screenshot) | tests-and-coverage log showing the defect test failing |
-The pull request pages, the ruleset, the SonarQube summary and measures, the CI quality gate log,
-issue #2, the mutmut before and after counts, and the 100% coverage gate output.
+
