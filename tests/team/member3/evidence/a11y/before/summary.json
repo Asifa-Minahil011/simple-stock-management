@@ -1,0 +1,115 @@
+[
+  {
+    "screen": "login",
+    "role": "anonymous",
+    "usecase": "entry to both use cases",
+    "lighthouse": {
+      "accessibility": 91,
+      "bestPractices": 96,
+      "seo": 90
+    },
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "nodes": 2
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 3
+      }
+    ],
+    "lhFailedAudits": [
+      "errors-in-console",
+      "label",
+      "meta-description"
+    ]
+  },
+  {
+    "screen": "shop-dashboard",
+    "role": "shop1",
+    "usecase": "UC-1 request a transfer",
+    "lighthouse": {
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 91
+    },
+    "axeViolations": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "landmark-unique",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 17
+      }
+    ],
+    "lhFailedAudits": [
+      "meta-description"
+    ]
+  },
+  {
+    "screen": "mgr-dashboard",
+    "role": "manager",
+    "usecase": "UC-2 dispatch / cancel",
+    "lighthouse": {
+      "accessibility": 96,
+      "bestPractices": 100,
+      "seo": 91
+    },
+    "axeViolations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "nodes": 20
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "landmark-unique",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 41
+      }
+    ],
+    "lhFailedAudits": [
+      "label",
+      "meta-description"
+    ]
+  }
+]

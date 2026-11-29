@@ -1,0 +1,13 @@
+check_id,role,action,expected,observed,evidence,result
+AC1,shop_user,POST /api/transfer/ (request 2 x SKU-1),200,200,body={'detail': 'Transfer successful.'}; TransferItems=1,PASS
+AC10,shop_user,UI: manager-only controls visible?,hidden,hidden,screenshot: evidence/shop_user_dashboard.png (UI hiding is not itself an access control),PASS
+AC2,manager,POST /api/transfer/ (request 2 x SKU-1),403,403,body={'detail': 'Permission denied.'}; TransferItems=0,PASS
+AC3,shop_user,POST /api/complete-transfer/ (dispatch own request),403,403,body={'detail': 'Permission denied. User is not in managers group.'}; warehouse_qty=10,PASS
+AC4,manager,POST /api/complete-transfer/ (dispatch 3),200,200,body={'detail': 'Transfer action successful.'}; warehouse_qty=7,PASS
+AC5,shop_user,POST /api/complete-transfer/ cancel shop2's transfer,403,403,body={'detail': 'Permission denied. You may only cancel your own transfers.'}; shop2 transfer still exists=True,PASS
+AC6,shop_user,POST /api/set_edit_lock_status/,403,403,body={'detail': 'Permission denied.'}; edit_lock=False,PASS
+AC7,shop_user,GET /api/transfer_items/ (two shops have pending rows),only shop1,only shop1,status=200; usernames returned=['shop1'],PASS
+AC8,anonymous,GET / and POST /api/transfer/,login redirect + 403,login redirect + 403,dashboard redirected to http://localhost:35055/accounts/login/?next=/; api body={'detail': 'Authentication credentials were not provided.'},PASS
+AC9,shop_user,POST /api/transfer/ without X-CSRFToken,403,403,body={'detail': 'CSRF Failed: CSRF token missing.'}; TransferItems=0,PASS
+SC1,shop_user,Inspect session cookie attributes after login,sessionid HttpOnly+SameSite=Lax,sessionid HttpOnly+SameSite=Lax,sessionid: HttpOnly=True SameSite=Lax Secure=False; csrftoken: HttpOnly=False SameSite=Lax Secure=False (Secure off: test settings use HTTP),PASS
+SC2,shop_user,GET / : inspect security response headers,"nosniff, X-Frame-Options DENY, CSP present","nosniff, X-Frame-Options DENY, CSP present","{'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin', 'cross-origin-opener-policy': 'same-origin', 'csp': ""default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'""}",PASS
