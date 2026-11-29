@@ -1,6 +1,6 @@
 # Member 3 - Defensive security assessment (brief §4, rubric 6 marks)
 
-Scope: local copy at baseline commit `f22cf6be`, synthetic data, test accounts only. Methods: source review, normal application actions through Playwright, passive observation. **No attack traffic, no fuzzing, no exploitation of anything beyond the local test instance.**
+Scope: local copy (group baseline `ce90315b`; runs made on the newer upstream commit `f22cf6be`), synthetic data, test accounts only. Methods: source review, normal application actions through Playwright, passive observation. **No attack traffic, no fuzzing, no exploitation of anything beyond the local test instance.**
 
 ## 1. Attack surface for the two workflows
 

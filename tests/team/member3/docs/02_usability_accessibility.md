@@ -1,7 +1,7 @@
 # Member 3 - Usability and accessibility evaluation (brief §3, rubric 5 marks)
 
 All checks are automated; no participants. Tools: Playwright (Python) for tasks, `@axe-core/playwright` for the axe-core scan, Lighthouse (accessibility, best practices, SEO) for the second tool.
-Baseline commit `f22cf6be`. Page assets (jQuery, Bootstrap) are served from local copies of the exact CDN versions so the scan works offline and uses the **real** Bootstrap CSS.
+Group baseline `ce90315b`; my runs were made on the newer upstream commit `f22cf6be`. Page assets (jQuery, Bootstrap) are served from local copies of the exact CDN versions so the scan works offline and uses the **real** Bootstrap CSS.
 
 ## 1. Automated task tests (`e2e/test_usability.py`)
 

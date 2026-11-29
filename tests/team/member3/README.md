@@ -1,9 +1,9 @@
 # Member 3 - user-facing quality (use cases, usability, accessibility, security, performance)
 
-Upstream: https://github.com/ConsciousUniverse/simple-stock-management - baseline commit `f22cf6beccf46cc110cac33a2b59a595ec23f037` (GPLv3).
+Upstream: https://github.com/ConsciousUniverse/simple-stock-management - group baseline commit `ce90315b6e243103487465fb2b26ac91de55e7a7` (my runs were made on the newer upstream commit `f22cf6beccf46cc110cac33a2b59a595ec23f037`) (GPLv3).
 Everything here lives under `tests/team/member3/`; no upstream test was modified. The only change outside this folder is the accessibility fix to `templates/registration/login.html` (put it on its own branch / PR).
 
-## Setup (Python 3.13, Node 20+)
+## Setup (Python 3.12, Node 20+)
 ```bash
 pip install django djangorestframework python-dotenv gunicorn gevent "django-axes[ipware]" django-anymail openpyxl pytz pandas natsort \
             pytest pytest-django pytest-playwright pytest-html pip-audit requests

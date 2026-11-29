@@ -1,6 +1,6 @@
 # Member 3 - Use case specifications (brief §2 "Browser end to end", rubric "Use case specification" 3 + "Use case test automation" 6)
 
-System under test: Simpler Stock Management (Django), stock-transfer module. Baseline commit `f22cf6be`.
+System under test: Simpler Stock Management (Django), stock-transfer module. Group baseline `ce90315b`; my runs were made on the newer upstream commit `f22cf6be` (see the report's baseline note).
 Workflows: **W1** shop user requests a warehouse-to-shop transfer · **W2** manager dispatches or cancels a pending transfer.
 Shared record: `Item.quantity` (W1 reads it for the stock check; W2 decrements it) and `TransferItem` (W1 creates it, W2 consumes it).
 
