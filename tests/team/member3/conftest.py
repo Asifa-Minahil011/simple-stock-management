@@ -15,7 +15,18 @@ import os
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import expect
+try:
+    from playwright.sync_api import expect
+except ImportError:  # CI jobs without Playwright (e.g. mutmut) skip the browser tests
+    expect = None
+    collect_ignore_glob = ["e2e/*"]
+
+    def pytest_collection_modifyitems(config, items):
+        skip = pytest.mark.skip(reason="Playwright is not installed")
+        here = str(Path(__file__).parent)
+        for item in items:
+            if str(item.path).startswith(here) and "page" in item.fixturenames:
+                item.add_marker(skip)
 
 # Playwright's sync API runs an event loop in the test thread, which trips
 # Django's async-context guard on ORM calls. The test code is synchronous.

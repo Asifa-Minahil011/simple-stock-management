@@ -19,7 +19,7 @@ Access matrix (R = role, A = action; ALLOW/DENY is the EXPECTED decision):
 """
 
 import pytest
-from playwright.sync_api import expect
+expect = pytest.importorskip("playwright.sync_api").expect
 
 from stock_manager.models import Admin, Item, ShopItem, TransferItem
 
